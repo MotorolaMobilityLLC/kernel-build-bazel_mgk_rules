@@ -18,6 +18,9 @@ load(
 )
 load("@mgk_info//:dict.bzl",
     "DEFCONFIG_OVERLAYS",
+    "BUILD_SMT",
+    "BUILD_D85",
+    "VER_TAG",
 )
 load("//build/kernel/kleaf:kernel.bzl", "kernel_compile_commands")
 kernel_versions_and_projects = {
@@ -508,6 +511,9 @@ def define_mgk(
 
 def _mgk_build_config_impl(ctx):
     content = []
+    content.append("BUILD_SMT={}".format(ctx.attr.build_smt))
+    content.append("BUILD_D85={}".format(ctx.attr.build_d85))
+    content.append("VER_TAG={}".format(ctx.attr.ver_tag))
     content.append("DEVICE_MODULES_DIR={}".format(ctx.attr.device_modules_dir))
     content.append("KERNEL_DIR={}".format(ctx.attr.kernel_dir))
     if ctx.attr.config_is_local[BuildSettingInfo].value:
@@ -571,6 +577,9 @@ mgk_build_config = rule(
     implementation = _mgk_build_config_impl,
     doc = "Defines a kernel build.config target.",
     attrs = {
+        "build_smt": attr.string(default = BUILD_SMT),
+        "build_d85": attr.string(default = BUILD_D85),
+        "ver_tag": attr.string(default = VER_TAG),
         "kernel_dir": attr.string(mandatory = True),
         "device_modules_dir": attr.string(mandatory = True),
         "defconfig": attr.string(mandatory = True),
