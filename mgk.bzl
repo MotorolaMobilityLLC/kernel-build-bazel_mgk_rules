@@ -220,6 +220,7 @@ def define_mgk(
                 module_implicit_outs = common_modules if ack_build == "ack" else [],
                 base_kernel = None,
                 trim_nonlisted_kmi = False,
+                module_signing_key = "certs/mtk_signing_key.pem",
             )
         if True:
             # for device module tree
